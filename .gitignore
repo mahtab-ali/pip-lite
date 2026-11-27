@@ -1,0 +1,6 @@
+.env
+.env.*
+!.env.example
+build/
+.dart_tool/
+.claude/settings.local.json
