@@ -1,0 +1,2 @@
+# Migration files keep LF endings so their bytes match the checksums the migration runner records.
+*.sql text eol=lf
