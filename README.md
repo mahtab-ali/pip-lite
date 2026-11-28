@@ -2,9 +2,11 @@
 
 A flatmates' bills app (households, shared bills and balances) built by Claude Code on a [Nestcore](https://nestcore.io) backend, step by step, in **episode 4** of the Nestcore series: *The build (project memory)*. Every prompt is in [`prompts/`](prompts/), every migration and policy the agent wrote is in [`backend/`](backend/migrations/), and every step has a git tag so you can start from any chapter.
 
-> **Status of this checkpoint:** steps 1-7 are complete. Steps 8 and 9 are checkpoints: the logs were read and the promotion preview reviewed, but the three-account device test hasn't run yet and nothing has been applied to Production. See [docs/checks.md](docs/checks.md) and [docs/promotion-preview.md](docs/promotion-preview.md).
+![Sara and Omar share Flat 4B and both see the Internet bill; Lena, who isn't in the household, sees nothing](docs/images/three-phones.png)
 
-<!-- HERO: three phones (Sara, Omar, Lena) from the step 8 check. Added after the device test. -->
+*Step 8's check, on three phones: Sara adds "Internet, 300", it appears on Omar's phone, and Lena (not in the household) sees nothing. Results: [docs/checks.md](docs/checks.md).*
+
+> **Use `main` to run the app.** The step tags are the checkpoints as recorded. The app at `step-07-app` had not yet run on a device; its first run found five small bugs, fixed on `main` (listed in [docs/checks.md](docs/checks.md)). Production has not been promoted: the preview is in [docs/promotion-preview.md](docs/promotion-preview.md), and a person presses Apply.
 
 ## Follow along
 
@@ -17,7 +19,7 @@ A flatmates' bills app (households, shared bills and balances) built by Claude C
 | 7. Memory off vs memory on | [prompts/03-settle-up.md](prompts/03-settle-up.md) | `git checkout step-05-settle-up` | `004-005`: settlements and `household_balances()`; the measured comparison below |
 | 8. Tomorrow starts where today ended | "Add a note field to bills and record why." then "Save the session digest." | `git checkout step-06-digest` | `006_bill_note.sql`; one decision, task, event and digest written to memory |
 | 9. The prompt that makes it look like a real app | [prompts/02-app.md](prompts/02-app.md) | `git checkout step-07-app` | `app/`: five Flutter screens in Pip's look (glass cards, shared-element transition, balances that count up) |
-| 10. Did it get security right? | none (three accounts + logs) | `git checkout step-08-checks` | [docs/checks.md](docs/checks.md): the policy, the three-account test, the error logs and slow queries |
+| 10. Did it get security right? | none (three accounts + logs) | `git checkout step-08-checks` | [docs/checks.md](docs/checks.md) (results on `main`): the policy; Sara's bill reaches Omar, Lena sees nothing, a wrong join code is refused; 0 slow queries |
 | 11. I press ship, not the agent | [prompts/05-promotion-preview.md](prompts/05-promotion-preview.md) | `git checkout step-09-ship` | [docs/promotion-preview.md](docs/promotion-preview.md): every change going to Production; the destructive ones are all `REVOKE`s |
 
 ## Run it yourself
@@ -76,7 +78,11 @@ Same task ([prompts/03-settle-up.md](prompts/03-settle-up.md)), same model, same
 - Every run restarted Development from the same state: CLI reset + db push of 001-003 (52 pending changes vs 59 in the original snapshot; tables, RLS, policies, functions, migration checksums identical).
 - The extension has no /cost command; data/<run>_cost.png is /usage (account block blacked out), taken after the clip stopped for A2-B2; A1's clip was trimmed before /usage.
 
-<!-- GIF: the bill appearing on Omar's phone (under 5 MB). Added after the device test. -->
+## The bill arriving on Omar's phone
+
+<img src="docs/images/bill-arrives-omar.gif" alt="Omar's phone: No bills yet, then Sara's Internet bill (300.00) appears and his balance changes to -150.00" width="300">
+
+Sara adds the bill on her phone; about 3 seconds later it is on Omar's, with the balances split.
 
 ## How it fits together
 
