@@ -90,11 +90,21 @@ class BillsRepository {
     return mine.firstWhere((h) => h.id == id);
   }
 
+  /// Leaving is checked on the server by leave_household(id): balance must be
+  /// zero, and the creator can only leave as the last member.
+  Future<void> leaveHousehold(String householdId) async {
+    await nc.sql(r'SELECT public.leave_household($1)', parameters: [householdId]);
+    final prefs = await SharedPreferences.getInstance();
+    if (prefs.getString(_lastHousehold) == householdId) await prefs.remove(_lastHousehold);
+  }
+
   // ── Members and balances ─────────────────────────────────────────────────
+  /// Current members only. People who left keep their rows (and history) on
+  /// the server; their past bills show as "Former member".
   Future<List<Member>> members(String householdId) async {
     final rows = await nc.sql(
       'SELECT user_id, role FROM public.household_members '
-      r'WHERE household_id = $1 ORDER BY joined_at, user_id',
+      r'WHERE household_id = $1 AND left_at IS NULL ORDER BY joined_at, user_id',
       parameters: [householdId],
     );
     var n = 1;
@@ -187,6 +197,11 @@ String friendlyError(Object e) {
   print('PipFlat error: ${e.runtimeType}: ${e.toString().split('\n').first}');
   final s = e.toString().toLowerCase();
   if (s.contains('invalid join code')) return "That code doesn't match any household. Check it and try again.";
+  if (s.contains('settle up before leaving')) return 'Settle up first: you can leave once your balance is zero.';
+  if (s.contains('cannot leave while others are still in it')) {
+    return 'You created this household, so you can leave once everyone else has left.';
+  }
+  if (s.contains('can only involve current members')) return 'Someone on this bill has left the household.';
   if (s.contains('otp') || s.contains('code') && s.contains('invalid')) return "That code didn't work. Try again.";
   if (s.contains('network') || s.contains('socket') || s.contains('failed host')) {
     return "Can't reach the server. Check your connection.";
