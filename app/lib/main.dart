@@ -54,7 +54,7 @@ class _StartGateState extends State<StartGate> {
 
   Future<void> _route() async {
     Widget next = const SignInScreen();
-    if (repo.signedIn) {
+    if (await repo.restoreSession()) {
       try {
         final h = await repo.lastHousehold();
         next = h == null ? const HouseholdSetupScreen() : HomeScreen(household: h);

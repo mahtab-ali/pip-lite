@@ -49,9 +49,12 @@ class Bill {
   factory Bill.fromRow(Map<String, dynamic> r) => Bill(
         id: r['id'] as String,
         title: r['title'] as String,
-        amountCents: (r['amount_cents'] as num).toInt(),
+        amountCents: asInt(r['amount_cents']),
         paidBy: r['paid_by'] as String,
         createdAt: DateTime.tryParse('${r['created_at']}')?.toLocal() ?? DateTime.now(),
         note: r['note'] as String?,
       );
 }
+
+/// Postgres bigint arrives as a JSON string from the data API; ints/doubles as numbers.
+int asInt(Object? v) => v is num ? v.toInt() : int.parse('$v');
