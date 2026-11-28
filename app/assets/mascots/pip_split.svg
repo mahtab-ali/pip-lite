@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" fill="none">
+  <ellipse cx="180" cy="200" rx="150" ry="8" fill="#0E2B16" opacity="0.13"/>
+
+  <!-- Left pea (Pip) -->
+  <g>
+    <path d="M 75 56 Q 65 42 51 42 Q 45 50 55 56 Q 65 58 75 56 Z" fill="#5BD473" stroke="#0E2B16" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M 75 56 Q 85 42 99 42 Q 105 50 95 56 Q 85 58 75 56 Z" fill="#5BD473" stroke="#0E2B16" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M 74 56 Q 75 64 76 72" stroke="#0E2B16" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+    <circle cx="75" cy="132" r="60" fill="#5BD473" stroke="#0E2B16" stroke-width="3.5"/>
+    <path d="M 18 154 A 60 60 0 0 0 132 154 Q 75 200 18 154 Z" fill="#1F9A3F" opacity="0.85"/>
+    <ellipse cx="55" cy="100" rx="26" ry="12" fill="#B4F0BE" opacity="0.9"/>
+
+    <!-- Big poppy eyes -->
+    <circle cx="32.4" cy="128" r="29.4" fill="#FFFCF2" stroke="#0E2B16" stroke-width="3"/>
+    <circle cx="117.6" cy="128" r="29.4" fill="#FFFCF2" stroke="#0E2B16" stroke-width="3"/>
+    <circle cx="32.4" cy="130.7" r="14.7" fill="#0E2B16"/>
+    <circle cx="117.6" cy="130.7" r="14.7" fill="#0E2B16"/>
+    <circle cx="28" cy="123.6" r="5.4" fill="#FFFCF2"/>
+    <circle cx="113.2" cy="123.6" r="5.4" fill="#FFFCF2"/>
+
+    <path d="M 60 154 Q 75 166 90 154 Q 85 171 75 173 Q 65 171 60 154 Z" fill="#0E2B16" stroke="#0E2B16" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M 67 166 Q 75 174 83 166 Q 80 171 75 171 Q 70 171 67 166 Z" fill="#FF7A8C"/>
+  </g>
+
+  <!-- Right pea (Pod) -->
+  <g>
+    <path d="M 285 56 Q 275 42 261 42 Q 255 50 265 56 Q 275 58 285 56 Z" fill="#5BD473" stroke="#0E2B16" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M 285 56 Q 295 42 309 42 Q 315 50 305 56 Q 295 58 285 56 Z" fill="#5BD473" stroke="#0E2B16" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M 284 56 Q 285 64 286 72" stroke="#0E2B16" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+    <circle cx="285" cy="132" r="60" fill="#5BD473" stroke="#0E2B16" stroke-width="3.5"/>
+    <path d="M 228 154 A 60 60 0 0 0 342 154 Q 285 200 228 154 Z" fill="#1F9A3F" opacity="0.85"/>
+    <ellipse cx="265" cy="100" rx="26" ry="12" fill="#B4F0BE" opacity="0.9"/>
+
+    <!-- Big poppy eyes -->
+    <circle cx="242.4" cy="128" r="29.4" fill="#FFFCF2" stroke="#0E2B16" stroke-width="3"/>
+    <circle cx="327.6" cy="128" r="29.4" fill="#FFFCF2" stroke="#0E2B16" stroke-width="3"/>
+    <circle cx="242.4" cy="130.7" r="14.7" fill="#0E2B16"/>
+    <circle cx="327.6" cy="130.7" r="14.7" fill="#0E2B16"/>
+    <circle cx="238" cy="123.6" r="5.4" fill="#FFFCF2"/>
+    <circle cx="323.2" cy="123.6" r="5.4" fill="#FFFCF2"/>
+
+    <path d="M 270 154 Q 285 166 300 154 Q 295 171 285 173 Q 275 171 270 154 Z" fill="#0E2B16" stroke="#0E2B16" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M 277 166 Q 285 174 293 166 Q 290 171 285 171 Q 280 171 277 166 Z" fill="#FF7A8C"/>
+  </g>
+
+  <!-- Coin in middle -->
+  <circle cx="180" cy="135" r="42" fill="#FFC845" stroke="#0E2B16" stroke-width="3.5"/>
+  <circle cx="180" cy="135" r="34" fill="none" stroke="#0E2B16" stroke-width="1.5" opacity="0.4"/>
+  <line x1="180" y1="93" x2="180" y2="177" stroke="#0E2B16" stroke-width="2.5" stroke-dasharray="5 5"/>
+  <text x="161" y="145" text-anchor="middle" font-family="Varela Round, sans-serif" font-size="22" fill="#0E2B16">$</text>
+  <text x="199" y="145" text-anchor="middle" font-family="Varela Round, sans-serif" font-size="22" fill="#0E2B16">$</text>
+</svg>

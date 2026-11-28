@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 300" fill="none">
+  <ellipse cx="190" cy="282" rx="150" ry="8" fill="#0E2B16" opacity="0.13"/>
+
+  <!-- ===== Pip (left pea, cx=120, cy=170, r=65, scale ≈ 0.78) ===== -->
+
+  <!-- Sprout at cx=120, cy=102, scale=0.78, lean=-8° -->
+  <g transform="translate(120 102) rotate(-8)">
+    <path d="M 0 0 Q -9.36 -17.16 -23.4 -17.16 Q -29.64 -9.36 -20.28 -3.12 Q -10.92 -1.56 0 -3.12 Z" fill="#5BD473" stroke="#0E2B16" stroke-width="2.34" stroke-linejoin="round"/>
+    <path d="M -1.56 -3.12 Q -10.92 -7.8 -20.28 -9.36" stroke="#3FA858" stroke-width="1.404" fill="none" stroke-linecap="round"/>
+    <path d="M 0 0 Q 9.36 -17.16 23.4 -17.16 Q 29.64 -9.36 20.28 -3.12 Q 10.92 -1.56 0 -3.12 Z" fill="#5BD473" stroke="#0E2B16" stroke-width="2.34" stroke-linejoin="round"/>
+    <path d="M 1.56 -3.12 Q 10.92 -7.8 20.28 -9.36" stroke="#3FA858" stroke-width="1.404" fill="none" stroke-linecap="round"/>
+    <path d="M -0.78 -1.56 Q 0 7.8 0.78 17.16" stroke="#0E2B16" stroke-width="2.34" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- PeaBody cx=120, cy=170, r=65 -->
+  <circle cx="120" cy="170" r="65" fill="#5BD473" stroke="#0E2B16" stroke-width="4"/>
+  <path d="M 58.25 192.75 A 65 65 0 0 0 181.75 192.75 Q 120 241.5 58.25 192.75 Z" fill="#1F9A3F" opacity="0.85"/>
+  <ellipse cx="97.25" cy="137.5" rx="27.3" ry="13" fill="#B4F0BE" opacity="0.9"/>
+  <ellipse cx="107" cy="125.8" rx="9.75" ry="4.55" fill="#FFFCF2" opacity="0.85"/>
+
+  <!-- EyesOpen cx=120, cy=166, scale=1.31 (poppy — matches pod_3 ratio) -->
+  <circle cx="78.1" cy="166" r="28.8" fill="#FFFCF2" stroke="#0E2B16" stroke-width="3"/>
+  <circle cx="161.9" cy="166" r="28.8" fill="#FFFCF2" stroke="#0E2B16" stroke-width="3"/>
+  <circle cx="78.1" cy="168.62" r="14.4" fill="#0E2B16"/>
+  <circle cx="161.9" cy="168.62" r="14.4" fill="#0E2B16"/>
+  <circle cx="74.17" cy="162.07" r="5.24" fill="#FFFCF2"/>
+  <circle cx="157.97" cy="162.07" r="5.24" fill="#FFFCF2"/>
+  <circle cx="84.65" cy="173.86" r="2.1" fill="#FFFCF2"/>
+  <circle cx="168.45" cy="173.86" r="2.1" fill="#FFFCF2"/>
+
+  <!-- Cheeks cx=120, cy=196, scale=0.78, spread=62 (offset 48.36) -->
+
+  <!-- Mouth cx=120, cy=194, scale=0.72 (w=15.84, h=11.52) -->
+  <path d="M 104.16 194 Q 120 205.52 135.84 194 Q 131.75 207.82 120 208.97 Q 108.25 207.82 104.16 194 Z" fill="#0E2B16" stroke="#0E2B16" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M 110.49 203.79 Q 120 210.13 129.51 203.79 Q 126.34 207.82 120 208.4 Q 113.66 207.82 110.49 203.79 Z" fill="#FF7A8C"/>
+
+  <!-- ===== Pod (right pea, cx=260, cy=170, r=65, winks) ===== -->
+
+  <!-- Sprout cx=260, cy=104, scale=0.68, lean=10° -->
+  <g transform="translate(260 104) rotate(10)">
+    <path d="M 0 0 Q -8.16 -14.96 -20.4 -14.96 Q -25.84 -8.16 -17.68 -2.72 Q -9.52 -1.36 0 -2.72 Z" fill="#5BD473" stroke="#0E2B16" stroke-width="2.04" stroke-linejoin="round"/>
+    <path d="M -1.36 -2.72 Q -9.52 -6.8 -17.68 -8.16" stroke="#3FA858" stroke-width="1.224" fill="none" stroke-linecap="round"/>
+    <path d="M 0 0 Q 8.16 -14.96 20.4 -14.96 Q 25.84 -8.16 17.68 -2.72 Q 9.52 -1.36 0 -2.72 Z" fill="#5BD473" stroke="#0E2B16" stroke-width="2.04" stroke-linejoin="round"/>
+    <path d="M 1.36 -2.72 Q 9.52 -6.8 17.68 -8.16" stroke="#3FA858" stroke-width="1.224" fill="none" stroke-linecap="round"/>
+    <path d="M -0.68 -1.36 Q 0 6.8 0.68 14.96" stroke="#0E2B16" stroke-width="2.04" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- PeaBody cx=260, cy=170, r=65 -->
+  <circle cx="260" cy="170" r="65" fill="#5BD473" stroke="#0E2B16" stroke-width="4"/>
+  <path d="M 198.25 192.75 A 65 65 0 0 0 321.75 192.75 Q 260 241.5 198.25 192.75 Z" fill="#1F9A3F" opacity="0.85"/>
+  <ellipse cx="237.25" cy="137.5" rx="27.3" ry="13" fill="#B4F0BE" opacity="0.9"/>
+  <ellipse cx="247" cy="125.8" rx="9.75" ry="4.55" fill="#FFFCF2" opacity="0.85"/>
+
+  <!-- EyesWink cx=260, cy=166, scale=1.31 (poppy), side=right -->
+  <!-- Open eye on left side: cx-spread = 260-41.9 = 218.1 -->
+  <circle cx="218.1" cy="166" r="28.8" fill="#FFFCF2" stroke="#0E2B16" stroke-width="3"/>
+  <circle cx="218.1" cy="168.62" r="14.4" fill="#0E2B16"/>
+  <circle cx="214.17" cy="162.07" r="5.24" fill="#FFFCF2"/>
+  <circle cx="224.65" cy="173.86" r="2.1" fill="#FFFCF2"/>
+  <!-- Wink arc on right: winkX1=260+41.9-12=289.9, winkX2=260+41.9+12=313.9, dip cy-18.34=147.66 -->
+  <path d="M 289.9 166 Q 301.9 147.66 313.9 166" stroke="#0E2B16" stroke-width="5.9" fill="none" stroke-linecap="round"/>
+
+
+  <!-- Mouth cx=260, cy=194, scale=0.72, width=1.1 (w=17.42) -->
+  <path d="M 242.58 194 Q 260 205.52 277.42 194 Q 272.92 207.82 260 208.97 Q 247.08 207.82 242.58 194 Z" fill="#0E2B16" stroke="#0E2B16" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M 249.55 203.79 Q 260 210.13 270.45 203.79 Q 266.97 207.82 260 208.4 Q 253.03 207.82 249.55 203.79 Z" fill="#FF7A8C"/>
+
+  <!-- Joined hands in middle (x1=172, x2=208, y=188, handR=10) -->
+  <path d="M 172 188 Q 190 182 208 188" stroke="#0E2B16" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <circle cx="172" cy="188" r="10" fill="#5BD473" stroke="#0E2B16" stroke-width="3"/>
+  <circle cx="208" cy="188" r="10" fill="#5BD473" stroke="#0E2B16" stroke-width="3"/>
+</svg>

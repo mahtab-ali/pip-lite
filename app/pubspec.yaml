@@ -1,0 +1,40 @@
+name: pip_flat
+description: "Pip Flat: a basic Pip for flatmates. Households, shared bills and balances on the bills-demo backend."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.13.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # NestCore client: email-code auth + the household bills tables/functions.
+  # Reads NESTCORE_API_URL and NESTCORE_ANON_KEY from .env (never committed).
+  nestcore_flutter: ^1.11.0
+
+  # Pip's UI kit, pinned to the exact commit Pip resolves, for the bokeh
+  # background, glass gradients and the Varela Round face.
+  orbitnest_ui_kit:
+    git:
+      url: https://github.com/mahtab-ali/orbitnest_ui_kit
+      ref: e6eb79a29fe156eb779227e0fe63254628b280c2
+
+  # Pip's line-icon set (its Ionicons shim maps onto Iconsax Linear/Bold).
+  iconsax_plus: ^1.0.0
+  # Pip mascot illustrations.
+  flutter_svg: ^2.3.0
+  # Remembers which household was open last.
+  shared_preferences: ^2.2.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - .env
+    - assets/mascots/

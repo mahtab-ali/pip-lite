@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 340" fill="none">
+  <ellipse cx="140" cy="322" rx="100" ry="8" fill="#0E2B16" opacity="0.13"/>
+
+  <!-- Leaf -->
+  <g>
+    <path d="M 140 92 Q 128 70 110 70 Q 102 80 114 88 Q 126 90 140 88 Z" fill="#5BD473" stroke="#0E2B16" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M 138 88 Q 126 82 114 80" stroke="#3FA858" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <path d="M 140 92 Q 152 70 170 70 Q 178 80 166 88 Q 154 90 140 88 Z" fill="#5BD473" stroke="#0E2B16" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M 142 88 Q 154 82 166 80" stroke="#3FA858" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <path d="M 139 90 Q 140 102 141 114" stroke="#0E2B16" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- Left arm: resting at side, mitten hand -->
+  <g>
+    <path d="M 55 205 Q 28 240 42 275" stroke="#0E2B16" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <circle cx="42" cy="275" r="11" fill="#5BD473" stroke="#0E2B16" stroke-width="2.5"/>
+  </g>
+
+  <!-- Right arm: raised, holding a key up beside the head -->
+  <g>
+    <path d="M 225 205 Q 256 188 250 150" stroke="#0E2B16" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <circle cx="249" cy="146" r="12" fill="#5BD473" stroke="#0E2B16" stroke-width="2.5"/>
+    <!-- Key: golden ring + shaft + teeth, held in the mitten -->
+    <g stroke="#0E2B16" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <circle cx="249" cy="120" r="13" fill="#FFC83D"/>
+      <circle cx="249" cy="120" r="5" fill="#FFFCF2"/>
+      <path d="M 249 133 L 249 168" fill="none"/>
+      <path d="M 249 158 L 261 158" fill="none"/>
+      <path d="M 249 166 L 259 166" fill="none"/>
+    </g>
+  </g>
+
+  <!-- Body -->
+  <g>
+    <circle cx="140" cy="200" r="100" fill="#5BD473" stroke="#0E2B16" stroke-width="4"/>
+    <path d="M 45 235 A 100 100 0 0 0 235 235 Q 140 310 45 235 Z" fill="#1F9A3F" opacity="0.85"/>
+    <ellipse cx="105" cy="150" rx="42" ry="20" fill="#B4F0BE" opacity="0.9"/>
+    <ellipse cx="120" cy="132" rx="15" ry="7" fill="#FFFCF2" opacity="0.85"/>
+  </g>
+
+  <!-- Eyes (open), looking up toward the key -->
+  <g>
+    <circle cx="68" cy="188" r="49.5" fill="#FFFCF2" stroke="#0E2B16" stroke-width="3"/>
+    <circle cx="212" cy="188" r="49.5" fill="#FFFCF2" stroke="#0E2B16" stroke-width="3"/>
+    <circle cx="74" cy="176" r="24.75" fill="#0E2B16"/>
+    <circle cx="218" cy="176" r="24.75" fill="#0E2B16"/>
+    <circle cx="67.25" cy="166.25" r="9" fill="#FFFCF2"/>
+    <circle cx="211.25" cy="166.25" r="9" fill="#FFFCF2"/>
+    <circle cx="85.25" cy="186.5" r="3.6" fill="#FFFCF2"/>
+    <circle cx="229.25" cy="186.5" r="3.6" fill="#FFFCF2"/>
+  </g>
+
+  <!-- Raised "thinking" eyebrow over the right eye -->
+  <path d="M 188 132 Q 212 122 236 132" stroke="#0E2B16" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+  <!-- Small puzzled mouth (little 'o') -->
+  <ellipse cx="140" cy="232" rx="11" ry="13" fill="#0E2B16"/>
+  <ellipse cx="140" cy="236" rx="6" ry="7" fill="#FF7A8C"/>
+
+  <!-- Feet -->
+  <g>
+    <ellipse cx="112" cy="314" rx="22" ry="10" fill="#13702E" stroke="#0E2B16" stroke-width="3.5"/>
+    <ellipse cx="168" cy="314" rx="22" ry="10" fill="#13702E" stroke="#0E2B16" stroke-width="3.5"/>
+  </g>
+</svg>

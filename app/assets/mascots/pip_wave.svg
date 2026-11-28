@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 340" fill="none">
+  <ellipse cx="140" cy="322" rx="100" ry="8" fill="#0E2B16" opacity="0.13"/>
+
+  <g>
+    <path d="M 140 92 Q 128 70 110 70 Q 102 80 114 88 Q 126 90 140 88 Z" fill="#5BD473" stroke="#0E2B16" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M 138 88 Q 126 82 114 80" stroke="#3FA858" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <path d="M 140 92 Q 152 70 170 70 Q 178 80 166 88 Q 154 90 140 88 Z" fill="#5BD473" stroke="#0E2B16" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M 142 88 Q 154 82 166 80" stroke="#3FA858" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <path d="M 139 90 Q 140 102 141 114" stroke="#0E2B16" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- Left arm hanging (slim) -->
+  <path d="M 55 205 Q 28 240 42 275" stroke="#0E2B16" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <circle cx="42" cy="275" r="11" fill="#5BD473" stroke="#0E2B16" stroke-width="2.5"/>
+
+  <!-- Right arm raised (slim, waving) -->
+  <path d="M 225 205 Q 290 165 245 95" stroke="#0E2B16" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <circle cx="245" cy="95" r="13" fill="#5BD473" stroke="#0E2B16" stroke-width="2.5"/>
+
+  <g>
+    <circle cx="140" cy="200" r="100" fill="#5BD473" stroke="#0E2B16" stroke-width="4"/>
+    <path d="M 45 235 A 100 100 0 0 0 235 235 Q 140 310 45 235 Z" fill="#1F9A3F" opacity="0.85"/>
+    <ellipse cx="105" cy="150" rx="42" ry="20" fill="#B4F0BE" opacity="0.9"/>
+    <ellipse cx="120" cy="132" rx="15" ry="7" fill="#FFFCF2" opacity="0.85"/>
+  </g>
+
+  <g>
+    <!-- Pop-out eyes (gaze right, scale 2.25×) -->
+    <circle cx="68" cy="188" r="49.5" fill="#FFFCF2" stroke="#0E2B16" stroke-width="3"/>
+    <circle cx="212" cy="188" r="49.5" fill="#FFFCF2" stroke="#0E2B16" stroke-width="3"/>
+    <circle cx="72.5" cy="192.5" r="24.75" fill="#0E2B16"/>
+    <circle cx="216.5" cy="192.5" r="24.75" fill="#0E2B16"/>
+    <circle cx="65.75" cy="181.25" r="9" fill="#FFFCF2"/>
+    <circle cx="209.75" cy="181.25" r="9" fill="#FFFCF2"/>
+    <circle cx="83.75" cy="201.5" r="3.6" fill="#FFFCF2"/>
+    <circle cx="227.75" cy="201.5" r="3.6" fill="#FFFCF2"/>
+  </g>
+
+  <g>
+  </g>
+
+  <g>
+    <path d="M 118 224 Q 140 240 162 224 Q 155 243 140 245 Q 125 243 118 224 Z" fill="#0E2B16" stroke="#0E2B16" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M 127 238 Q 140 247 153 238 Q 149 244 140 244 Q 131 244 127 238 Z" fill="#FF7A8C"/>
+  </g>
+
+  <g>
+    <ellipse cx="112" cy="314" rx="22" ry="10" fill="#13702E" stroke="#0E2B16" stroke-width="3.5"/>
+    <ellipse cx="168" cy="314" rx="22" ry="10" fill="#13702E" stroke="#0E2B16" stroke-width="3.5"/>
+  </g>
+</svg>
