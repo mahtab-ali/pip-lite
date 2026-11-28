@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 360" fill="none">
+  <rect x="40" y="40" width="10" height="16" rx="2" fill="#FFB23A" stroke="#0E2B16" stroke-width="2" transform="rotate(20 45 48)"/>
+  <rect x="260" y="60" width="10" height="16" rx="2" fill="#7B5BFF" stroke="#0E2B16" stroke-width="2" transform="rotate(-28 265 68)"/>
+  <circle cx="80" cy="70" r="6" fill="#FF6B5C" stroke="#0E2B16" stroke-width="2"/>
+  <circle cx="280" cy="100" r="6" fill="#34C4FF" stroke="#0E2B16" stroke-width="2"/>
+  <path d="M 290 180 L 298 172 L 304 182 L 296 190 Z" fill="#FF3B8A" stroke="#0E2B16" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M 16 190 L 24 182 L 30 192 L 22 200 Z" fill="#FFB23A" stroke="#0E2B16" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="35" cy="120" r="4" fill="#5BD473" stroke="#0E2B16" stroke-width="1.5"/>
+  <circle cx="295" cy="220" r="4" fill="#5BD473" stroke="#0E2B16" stroke-width="1.5"/>
+
+  <ellipse cx="160" cy="342" rx="100" ry="8" fill="#0E2B16" opacity="0.13"/>
+
+  <g>
+    <path d="M 160 110 Q 148 88 130 88 Q 122 98 134 106 Q 146 108 160 106 Z" fill="#5BD473" stroke="#0E2B16" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M 158 106 Q 146 100 134 98" stroke="#3FA858" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <path d="M 160 110 Q 172 88 190 88 Q 198 98 186 106 Q 174 108 160 106 Z" fill="#5BD473" stroke="#0E2B16" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M 162 106 Q 174 100 186 98" stroke="#3FA858" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <path d="M 159 108 Q 160 120 161 132" stroke="#0E2B16" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- Slim raised arms -->
+  <path d="M 75 223 Q -10 160 55 90" stroke="#0E2B16" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <circle cx="55" cy="90" r="13" fill="#5BD473" stroke="#0E2B16" stroke-width="2.5"/>
+  <path d="M 245 223 Q 330 160 265 90" stroke="#0E2B16" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <circle cx="265" cy="90" r="13" fill="#5BD473" stroke="#0E2B16" stroke-width="2.5"/>
+
+  <g>
+    <circle cx="160" cy="218" r="100" fill="#5BD473" stroke="#0E2B16" stroke-width="4"/>
+    <path d="M 65 253 A 100 100 0 0 0 255 253 Q 160 328 65 253 Z" fill="#1F9A3F" opacity="0.85"/>
+    <ellipse cx="125" cy="168" rx="42" ry="20" fill="#B4F0BE" opacity="0.9"/>
+    <ellipse cx="140" cy="150" rx="15" ry="7" fill="#FFFCF2" opacity="0.85"/>
+  </g>
+
+  <g>
+    <!-- Big poppy smile eyes (scale 1.65×) -->
+    <path d="M 87.4 209.95 Q 107.2 181.9 127 209.95" stroke="#0E2B16" stroke-width="7.4" fill="none" stroke-linecap="round"/>
+    <path d="M 193 209.95 Q 212.8 181.9 232.6 209.95" stroke="#0E2B16" stroke-width="7.4" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <g>
+  </g>
+
+  <g>
+    <path d="M 136 242 Q 160 260 184 242 Q 176 263 160 265 Q 144 263 136 242 Z" fill="#0E2B16" stroke="#0E2B16" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M 146 257 Q 160 268 174 257 Q 170 264 160 264 Q 150 264 146 257 Z" fill="#FF7A8C"/>
+  </g>
+
+  <g>
+    <ellipse cx="132" cy="334" rx="22" ry="10" fill="#13702E" stroke="#0E2B16" stroke-width="3.5"/>
+    <ellipse cx="188" cy="334" rx="22" ry="10" fill="#13702E" stroke="#0E2B16" stroke-width="3.5"/>
+  </g>
+</svg>
