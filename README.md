@@ -6,9 +6,9 @@ A flatmates' bills app (households, shared bills and balances) built by Claude C
 
 *Step 8's check, on three phones: Sara adds "Internet, 300", it appears on Omar's phone, and Lena (not in the household) sees nothing. Results: [docs/checks.md](docs/checks.md).*
 
-> **Use `main` to run the app.** The step tags are the checkpoints as recorded. The app at `step-07-app` had not yet run on a device; its first run found five small bugs, fixed on `main` (listed in [docs/checks.md](docs/checks.md)). Production has not been promoted: the preview is in [docs/promotion-preview.md](docs/promotion-preview.md), and a person presses Apply.
-
 ## Follow along
+
+> **Use `main` to run the app.** Each tag below is the code as it stood at the end of that chapter, so you can read along. The app's later fixes are only on `main`, so build and run from `main`.
 
 | Chapter | Prompt | Checkpoint | What you should see |
 |---|---|---|---|
@@ -65,7 +65,7 @@ Same task ([prompts/03-settle-up.md](prompts/03-settle-up.md)), same model, same
 
 **saving_pct = round((avgA.total − avgB.total) / avgA.total × 100) = -53%** (negative: the memory-on runs used more tokens).
 
-### Notes (as recorded)
+### Notes
 
 - Memory on (B) used MORE tokens than memory off (A): avg B total is higher than avg A, so saving_pct is negative. All four runs passed the same 7 structural tests.
 - Run order A1, A2, B1, B2 (no memory delete API). B1 started from the snapshot memory (9 decisions, 3 open tasks, 17 events). B2 started with B1's memory added (13 decisions incl. 4 settle-up decisions, 22 events, B1's digest saying settlements were added) although Development had been reset; B2 checked the DB, found no settlements table and rebuilt it.
@@ -73,7 +73,7 @@ Same task ([prompts/03-settle-up.md](prompts/03-settle-up.md)), same model, same
 - No run called nestcore.memory.search (memory_searches 0 everywhere). B runs loaded memory once with getProjectContext and wrote it back with memory.sync; A runs tried getProjectContext once and were blocked by block-memory.mjs.
 - B1 minutes include ~10 min while a Glob permission prompt (search for */pubspec.yaml in d:projects) waited unanswered: the director's approver did not cover Glob; answered manually. Long pauses can let the prompt cache expire, which may raise cache_create for B1.
 - B1 was run twice: the first attempt was aborted before any memory write because the director's approver wrongly refused a test call (literal test uuids treated as another project); Development reset and B1 redone from the same start state.
-- Runs happened in the main bills-demo folder on branches s05-A1..B2 at b706e84 (byte-identical start files restored before each run), not in worktree folders: the VS Code extension would not start a session in the new worktree paths without a Claude Code folder-trust decision.
+- Runs happened in D:\projects\bills-demo on branches s05-A1..B2 at b706e84 (byte-identical start files restored before each run), not in worktree folders: the VS Code extension would not start a session in the new worktree paths without a Claude Code folder-trust decision.
 - Approvals: every permission prompt was answered "1" (once) by the director's approver, Nestcore migrations.run confirmations accepted by the Elicitation hook; no run switched to auto mode.
 - Every run restarted Development from the same state: CLI reset + db push of 001-003 (52 pending changes vs 59 in the original snapshot; tables, RLS, policies, functions, migration checksums identical).
 - The extension has no /cost command; data/<run>_cost.png is /usage (account block blacked out), taken after the clip stopped for A2-B2; A1's clip was trimmed before /usage.
