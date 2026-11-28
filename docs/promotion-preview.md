@@ -1,6 +1,6 @@
 # Step 9: promotion preview, Development → Production
 
-Read from the Nestcore MCP tools (`branches.changes`, read-only) on 2026-11-28. The agent shows the preview; a person presses Apply in Studio.
+Read from the Nestcore MCP tools (`branches.changes`, read-only) on 2026-11-28. The agent shows the preview; promoting is a person's decision, never the agent's.
 
 - **82 schema changes pending:** 16 create table, 7 create function, 3 create trigger, 6 create index, 7 alter table, 17 create policy, 11 grants, 12 revokes, 3 other.
 - **12 marked destructive. All 12 are permission removals (`REVOKE`):**
@@ -11,4 +11,4 @@ Read from the Nestcore MCP tools (`branches.changes`, read-only) on 2026-11-28. 
   - #399 `revoke all on migrations from anon, authenticated`
   - #410 `revoke all on settlements from anon, authenticated`
 - **No data is dropped.** No `DROP`, `TRUNCATE` or row deletes. Statements that contain the word "delete" are `on delete cascade` foreign keys, `grant … delete` and delete policies.
-- **Applied to Production at this checkpoint: no.**
+- **Production unchanged by design:** the episode stops at the preview; nothing was promoted.
