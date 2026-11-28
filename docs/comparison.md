@@ -35,7 +35,7 @@ Model claude-opus-5-5. Start commit s10-start 7db9b19. CLAUDE.md sha256 c7c159a0
 
 saving_pct = round((A - B) / A * 100); negative = memory on cost more. cost_weighted = input + 1.25*cache_create + 0.1*cache_read + 5*output (input-token units). est_usd at Opus 5.5 list prices: $4 input, $5 5-min cache write, $8 1-hour cache write, $0.20 cache read, $20 output per million tokens (platform.claude.com/docs/en/about-claude/pricing).
 
-Start memory: 15 decisions, 6 open tasks, 0 features, 29 events; latest digest "Bill note field (profile digest, Sat Nov 28)". Search mode: not reported by memory.search; off-camera query "join code" returned 5 rows scored 0.097-0.119 (keyword-like spread); the search shot query returned one row at 0.457 and an earlier query returned none.
+Start memory: 15 decisions, 6 open tasks, 0 features, 29 events; latest digest "Bill note field (profile digest, Sat Nov 28)". Search mode: keyword matching (fallback): Studio > Memory shows "Semantic search is degraded: the embedding provider is failing, so memory search uses keyword matching until it recovers" (seen in studio/ep004_studio_s10_memory.mp4 at the end of the test; memory.search itself does not report its mode). Scores seen: off-camera "join code" 0.097-0.119; search shot 0.457 (one row) after an earlier query with no rows..
 
 First-request cache state per run (cache_read / cache_create tokens): B1 d1 0/39119; B1 d2 24410/14514; B1 d3 24410/14505; B1 d4 24410/14485; A1 d1 24410/14527; A1 d2 0/38928; A1 d3 24410/14503; A1 d4 24410/14487.
 
