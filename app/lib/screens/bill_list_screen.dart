@@ -49,7 +49,7 @@ class _BillListScreenState extends State<BillListScreen> {
             children: [
               GlassBar(
                 title: 'Bills',
-                subtitle: bills == null ? widget.household.name : '${bills.length} bills · ${money(total)} in total',
+                subtitle: bills == null ? widget.household.name : '${bills.length} ${bills.length == 1 ? 'bill' : 'bills'} · ${money(total)} in total',
                 leading: GlassIconButton(icon: IconsaxPlusLinear.arrow_left, onTap: () => Navigator.of(context).pop()),
               ),
               Expanded(
