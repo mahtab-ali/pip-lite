@@ -1,0 +1,1 @@
+Give bills a category: rent, utilities, groceries or other (default other). Add per-category totals to the monthly summary we built. Follow the decisions we already made. Prove it: apply it on Development and show the summary with categories.

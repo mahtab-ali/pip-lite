@@ -1,0 +1,1 @@
+Add a monthly summary for a household. For a given month, one row per member: what they paid for bills, their share of bills, what they paid and received in settlements, and their net balance for that month. Make it a database function the app can call. Follow the decisions we already made. Prove it: apply it on Development and show the result for one month.

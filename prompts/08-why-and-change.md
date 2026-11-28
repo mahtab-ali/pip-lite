@@ -1,0 +1,1 @@
+First, tell me why only the person who added a bill can edit or delete it. Then let the household's creator edit or delete any bill in the household too. Keep everything else the same. Prove it: apply it on Development and show the policy.

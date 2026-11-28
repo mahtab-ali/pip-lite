@@ -1,2 +1,5 @@
 # Migration files keep LF endings so their bytes match the checksums the migration runner records.
 *.sql text eol=lf
+# S10 test: the working rules and day prompts must stay byte-identical to the kit (sha256 checked before every run).
+CLAUDE.md text eol=lf
+prompts/*.md text eol=lf
