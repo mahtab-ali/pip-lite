@@ -1,0 +1,1 @@
+Let a member leave a household. Their past bills, shares and settlements stay. They can't leave while they owe money or are owed money. The person who created the household can't leave while anyone else is still in it. Follow the decisions we already made. Prove it: apply it on Development and show each rule being enforced.
