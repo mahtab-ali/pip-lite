@@ -20,6 +20,7 @@ class _SignInScreenState extends State<SignInScreen> {
   final _email = TextEditingController();
   final _code = TextEditingController();
   bool _codeSent = false;
+  bool _newAccount = false;
   bool _busy = false;
   String? _error;
 
@@ -48,13 +49,24 @@ class _SignInScreenState extends State<SignInScreen> {
       _error = null;
     });
     try {
-      await repo.verifyCode(_email.text, _code.text);
+      await repo.verifyCode(_email.text, _code.text, newAccount: _newAccount);
       final h = await repo.lastHousehold();
       if (!mounted) return;
       Navigator.of(context).pushReplacement(
         pipRoute(h == null ? const HouseholdSetupScreen() : HomeScreen(household: h)),
       );
     } catch (e) {
+      if (!_newAccount && BillsRepository.isUnknownUser(e)) {
+        // No account for this email yet: create one with a fresh code.
+        try {
+          await repo.startNewAccount(_email.text);
+          _code.clear();
+          setState(() => _newAccount = true);
+        } catch (e2) {
+          setState(() => _error = friendlyError(e2));
+        }
+        return;
+      }
       setState(() => _error = friendlyError(e));
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -86,11 +98,11 @@ class _SignInScreenState extends State<SignInScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          Text(_codeSent ? 'Check your email' : 'Sign in with your email',
+                          Text(_newAccount ? 'Welcome to Pip Flat' : _codeSent ? 'Check your email' : 'Sign in with your email',
                               style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
                           const SizedBox(height: 4),
                           Text(
-                            _codeSent ? 'We sent a code to ${_email.text.trim()}.' : "We'll email you a one-time code.",
+                            _newAccount ? 'New here? We sent a code to ${_email.text.trim()} to create your account.' : _codeSent ? 'We sent a code to ${_email.text.trim()}.' : "We'll email you a one-time code.",
                             style: text.bodyMedium?.copyWith(color: PipColors.gray500),
                           ),
                           const SizedBox(height: 18),
@@ -130,7 +142,11 @@ class _SignInScreenState extends State<SignInScreen> {
                           ),
                           if (_codeSent)
                             TextButton(
-                              onPressed: _busy ? null : () => setState(() => _codeSent = false),
+                              onPressed: _busy ? null : () => setState(() {
+                                _codeSent = false;
+                                _newAccount = false;
+                                _code.clear();
+                              }),
                               child: const Text('Use a different email'),
                             ),
                         ],

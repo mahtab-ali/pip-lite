@@ -18,11 +18,28 @@ class BillsRepository {
   String? get myEmail => nc.auth.currentUser?.email;
   bool get signedIn => nc.auth.isAuthenticated;
 
+  /// The SDK restores a stored session asynchronously after start-up. Wait until
+  /// that settles (signed in, or definitely signed out) before choosing a screen.
+  Future<bool> restoreSession({Duration timeout = const Duration(seconds: 8)}) async {
+    bool settled(AuthState s) => s is! AuthInitialState && s is! AuthLoadingState;
+    if (settled(nc.auth.state)) return nc.auth.isAuthenticated;
+    try {
+      await nc.auth.onAuthStateChange.firstWhere(settled).timeout(timeout);
+    } catch (_) {}
+    return nc.auth.isAuthenticated;
+  }
+
   // ── Auth: email code ─────────────────────────────────────────────────────
   Future<void> sendCode(String email) => nc.auth.signInWithEmail(email.trim().toLowerCase());
 
-  Future<void> verifyCode(String email, String code) =>
-      nc.auth.verifySignIn(email: email.trim().toLowerCase(), otp: code.trim());
+  Future<void> verifyCode(String email, String code, {bool newAccount = false}) => newAccount
+      ? nc.auth.verifySignUp(email: email.trim().toLowerCase(), otp: code.trim())
+      : nc.auth.verifySignIn(email: email.trim().toLowerCase(), otp: code.trim());
+
+  /// First sign-in for an email with no account yet: sends a sign-up code instead.
+  Future<void> startNewAccount(String email) => nc.auth.signUpWithEmail(email.trim().toLowerCase());
+
+  static bool isUnknownUser(Object e) => e.toString().toLowerCase().contains('user not found');
 
   Future<void> signOut() async {
     final prefs = await SharedPreferences.getInstance();
@@ -104,7 +121,7 @@ class BillsRepository {
     return [
       for (final r in rows)
         if (byId[r['user_id']] != null)
-          Balance(member: byId[r['user_id']]!, cents: (r['balance_cents'] as num).toInt()),
+          Balance(member: byId[r['user_id']]!, cents: asInt(r['balance_cents'])),
     ];
   }
 
@@ -166,6 +183,8 @@ class BillsRepository {
 
 /// Turns server errors into short, human messages.
 String friendlyError(Object e) {
+  // ignore: avoid_print
+  print('PipFlat error: ${e.runtimeType}: ${e.toString().split('\n').first}');
   final s = e.toString().toLowerCase();
   if (s.contains('invalid join code')) return "That code doesn't match any household. Check it and try again.";
   if (s.contains('otp') || s.contains('code') && s.contains('invalid')) return "That code didn't work. Try again.";
