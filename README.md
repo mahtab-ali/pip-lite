@@ -15,8 +15,8 @@ A flatmates' bills app (households, shared bills and balances) built by Claude C
 | 3. One prompt, a whole backend | [prompts/01-backend.md](prompts/01-backend.md) | `git checkout step-01-backend` | `backend/migrations/001-003`: households, members, bills, bill shares; RLS on every table; join codes checked in `join_household()`; 9 decisions saved to project memory |
 | 4. Give your agent a memory | none (Nestcore Studio → Memory) | `git checkout step-02-memory` | Studio's Memory tab: decisions, tasks, "Where we left off"; you edit the summary and close a task |
 | 5. Everything it needs, in one call | "Load this project's context and tell me where we left off." | `git checkout step-03-context` | A fresh session loads the project context in one call and says where you left off |
-| 6. "Why did we do that?" | [prompts/04-why-join-code.md](prompts/04-why-join-code.md) | `git checkout step-04-search` | The agent explains why the join code is checked in a function (in the episode it answered from the code, not from a memory search) |
-| 7. Memory off vs memory on | [prompts/03-settle-up.md](prompts/03-settle-up.md) | `git checkout step-05-settle-up` | `004-005`: settlements and `household_balances()`; the measured comparison below |
+| 6. "Why did we do that?" | "Why is the join code checked in a function and not in the app?" | `git checkout s10-start` | A fresh session searches project memory and finds the decision behind `join_household()` |
+| 7. Memory off vs memory on | [prompts/06-09](prompts/) (four days) | `git checkout step-10-memory-test` | [docs/comparison.md](docs/comparison.md): four days, memory on vs off, same rules; each day's result is on the branches `s10-B1` (on) and `s10-A1` (off) |
 | 8. Tomorrow starts where today ended | "Add a note field to bills and record why." then "Save the session digest." | `git checkout step-06-digest` | `006_bill_note.sql`; one decision, task, event and digest written to memory |
 | 9. The prompt that makes it look like a real app | [prompts/02-app.md](prompts/02-app.md) | `git checkout step-07-app` | `app/`: five Flutter screens in Pip's look (glass cards, shared-element transition, balances that count up) |
 | 10. Did it get security right? | none (three accounts + logs) | `git checkout step-08-checks` | [docs/checks.md](docs/checks.md) (results on `main`): the policy; Sara's bill reaches Omar, Lena sees nothing, a wrong join code is refused; 0 slow queries |
@@ -46,37 +46,22 @@ Sign in with an email code, create a household, share its join code with a flatm
 
 ## Memory off vs memory on: what we measured
 
-Same task ([prompts/03-settle-up.md](prompts/03-settle-up.md)), same model, same start commit, a fresh session each run. **On this small project, memory on used more tokens, not fewer.** Full notes: [docs/comparison.md](docs/comparison.md).
+Four days of work, a fresh session each day, the same rules for both arms (CLAUDE.md, "How to work"); the only difference is a hook that refuses memory calls when memory is off. **Over the four days, memory on used 17% fewer tokens, 13% fewer requests and cost about 12% less** (one run per arm; the day-to-day spread is large). Full table, checks and notes: [docs/comparison.md](docs/comparison.md), which also keeps the first, flawed test and why it was flawed.
 
-| | A1 | A2 | B1 | B2 | avg A | avg B |
+| day | arm | requests | total tokens | est. USD | minutes | checks |
 |---|---|---|---|---|---|---|
-| total | 1,847,365 | 2,225,398 | 2,719,973 | 3,500,143 | 2,036,381.5 | 3,110,058 |
-| input | 44 | 50 | 56 | 68 | 47 | 62 |
-| output | 19,505 | 26,481 | 33,556 | 42,943 | 22,993 | 38,249.5 |
-| cache_create | 72,656 | 81,219 | 92,392 | 105,857 | 76,937.5 | 99,124.5 |
-| cache_read | 1,755,160 | 2,117,648 | 2,593,969 | 3,351,275 | 1,936,404 | 2,972,622 |
-| files_read | 0 | 0 | 8 | 6 | 0 | 7 |
-| shell_file_read_commands | 2 | 3 | 0 | 0 | 2.5 | 0 |
-| tool_calls | 21 | 25 | 35 | 38 | 23 | 36.5 |
-| memory_calls | 1 | 1 | 2 | 2 | 1 | 2 |
-| memory_searches | 0 | 0 | 0 | 0 | 0 | 0 |
-| tests | pass (7/7) | pass (7/7) | pass (7/7) | pass (7/7) | pass | pass |
-| minutes | 4.2 | 5.3 | 25 | 8.3 | 4.8 | 16.7 |
+| 1 · monthly summary | memory on | 15 | 1,267,267 | 1.30 | 3 | pass |
+| 1 · monthly summary | memory off | 22 | 2,001,481 | 1.61 | 5 | pass |
+| 2 · leave a household | memory on | 17 | 1,807,840 | 1.90 | 6.1 | fail (2) |
+| 2 · leave a household | memory off | 27 | 3,254,799 | 2.94 | 9.2 | fail (2) |
+| 3 · creator edits bills | memory on | 29 | 3,067,055 | 2.10 | 6.3 | fail (2) |
+| 3 · creator edits bills | memory off | 14 | 1,241,270 | 1.06 | 1.9 | fail (2) |
+| 4 · bill categories | memory on | 23 | 2,186,921 | 1.58 | 4.5 | fail (3) |
+| 4 · bill categories | memory off | 33 | 3,506,839 | 2.22 | 6.4 | fail (3) |
+| **4 days** | **memory on** | **84** | **8,329,083** | **6.88** | **19.9** | 1/4 pass |
+| **4 days** | **memory off** | **96** | **10,004,389** | **7.83** | **22.5** | 1/4 pass |
 
-**saving_pct = round((avgA.total − avgB.total) / avgA.total × 100) = -53%** (negative: the memory-on runs used more tokens).
-
-### Notes
-
-- Memory on (B) used MORE tokens than memory off (A): avg B total is higher than avg A, so saving_pct is negative. All four runs passed the same 7 structural tests.
-- Run order A1, A2, B1, B2 (no memory delete API). B1 started from the snapshot memory (9 decisions, 3 open tasks, 17 events). B2 started with B1's memory added (13 decisions incl. 4 settle-up decisions, 22 events, B1's digest saying settlements were added) although Development had been reset; B2 checked the DB, found no settlements table and rebuilt it.
-- files_read counts only the Read tool. A1 and A2 read every migration and prompt through one shell loop (cat), so their files_read is 0; shell_file_read_commands counts those shell reads separately. B1 and B2 used the Read tool (8 and 6 files).
-- No run called nestcore.memory.search (memory_searches 0 everywhere). B runs loaded memory once with getProjectContext and wrote it back with memory.sync; A runs tried getProjectContext once and were blocked by block-memory.mjs.
-- B1 minutes include ~10 min while a Glob permission prompt (search for */pubspec.yaml in d:projects) waited unanswered: the director's approver did not cover Glob; answered manually. Long pauses can let the prompt cache expire, which may raise cache_create for B1.
-- B1 was run twice: the first attempt was aborted before any memory write because the director's approver wrongly refused a test call (literal test uuids treated as another project); Development reset and B1 redone from the same start state.
-- Runs happened in D:\projects\bills-demo on branches s05-A1..B2 at b706e84 (byte-identical start files restored before each run), not in worktree folders: the VS Code extension would not start a session in the new worktree paths without a Claude Code folder-trust decision.
-- Approvals: every permission prompt was answered "1" (once) by the director's approver, Nestcore migrations.run confirmations accepted by the Elicitation hook; no run switched to auto mode.
-- Every run restarted Development from the same state: CLI reset + db push of 001-003 (52 pending changes vs 59 in the original snapshot; tables, RLS, policies, functions, migration checksums identical).
-- The extension has no /cost command; data/<run>_cost.png is /usage (account block blacked out), taken after the clip stopped for A2-B2; A1's clip was trimmed before /usage.
+saving = (memory off − memory on) / memory off: total tokens 17%, weighted cost 14%, requests 13%. Est. USD at Opus 5.5 API list prices. Both arms got the same check results; the failures are strict "nothing earlier changed" checks that both agents tripped with the same design (see the notes).
 
 ## The bill arriving on Omar's phone
 
