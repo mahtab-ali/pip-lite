@@ -1,1 +1,13 @@
-{"permissions":{"deny":["Read(./.env)","Read(./.env.*)"]}}
+{
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)"
+    ]
+  },
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "includeCoAuthoredBy": false
+}
